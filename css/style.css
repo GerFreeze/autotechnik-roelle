@@ -514,8 +514,8 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
   bottom: 0;
   left: 0;
   right: 0;
-  height: 40%;
-  background: linear-gradient(to top, rgba(20, 20, 20, 0.5), transparent);
+  height: 30%;
+  background: linear-gradient(to top, rgba(20, 20, 20, 0.25), transparent);
   pointer-events: none;
 }
 
