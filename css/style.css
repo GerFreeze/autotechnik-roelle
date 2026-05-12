@@ -394,6 +394,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
 .btn-outline:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
+  transform: none;
 }
 
 /* === SCROLL REVEAL === */
@@ -509,14 +510,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
 }
 
 .about-image::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 30%;
-  background: linear-gradient(to top, rgba(20, 20, 20, 0.25), transparent);
-  pointer-events: none;
+  display: none;
 }
 
 .about-text h2 {
