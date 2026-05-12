@@ -1587,7 +1587,8 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
 
   /* --- Map --- */
   .map-container {
-    min-height: 250px;
+    height: 220px;
+    min-height: auto;
   }
 
   /* --- Nav CTA im Mobile-Menü --- */
