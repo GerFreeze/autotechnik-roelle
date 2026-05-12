@@ -43,6 +43,7 @@ document.addEventListener('DOMContentLoaded', function () {
     toggle.addEventListener('click', function () {
       toggle.classList.toggle('open');
       navLinks.classList.toggle('open');
+      nav.classList.toggle('menu-open');
       document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
     });
 
@@ -50,6 +51,7 @@ document.addEventListener('DOMContentLoaded', function () {
       link.addEventListener('click', function () {
         toggle.classList.remove('open');
         navLinks.classList.remove('open');
+        nav.classList.remove('menu-open');
         document.body.style.overflow = '';
       });
     });
@@ -112,6 +114,57 @@ document.addEventListener('DOMContentLoaded', function () {
           }, 2000);
         }
       }, 1000);
+    });
+  }
+
+  // --- Route planen Bestätigung (Custom Modal) ---
+  var routeLink = document.querySelector('.route-link');
+  if (routeLink) {
+    routeLink.addEventListener('click', function (e) {
+      e.preventDefault();
+      var href = routeLink.getAttribute('href');
+
+      var overlay = document.createElement('div');
+      overlay.className = 'route-modal-overlay';
+
+      var modal = document.createElement('div');
+      modal.className = 'route-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-label', 'Weiterleitung zu Google Maps');
+      modal.innerHTML =
+        '<p class="route-modal-title">Weiterleitung zu Google Maps</p>' +
+        '<p class="route-modal-text">Sie werden zu Google Maps weitergeleitet, um die Route zu planen. Möchten Sie fortfahren?</p>' +
+        '<div class="route-modal-buttons">' +
+          '<a href="' + href + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary route-modal-confirm">Zu Google Maps</a>' +
+          '<button class="btn btn-outline route-modal-cancel">Abbrechen</button>' +
+        '</div>';
+
+      overlay.appendChild(modal);
+      document.body.appendChild(overlay);
+
+      requestAnimationFrame(function () {
+        overlay.classList.add('visible');
+      });
+
+      function closeModal() {
+        overlay.classList.remove('visible');
+        setTimeout(function () {
+          overlay.remove();
+        }, 300);
+      }
+
+      overlay.querySelector('.route-modal-cancel').addEventListener('click', closeModal);
+      overlay.addEventListener('click', function (ev) {
+        if (ev.target === overlay) closeModal();
+      });
+      overlay.querySelector('.route-modal-confirm').addEventListener('click', closeModal);
+
+      document.addEventListener('keydown', function onEsc(ev) {
+        if (ev.key === 'Escape') {
+          closeModal();
+          document.removeEventListener('keydown', onEsc);
+        }
+      });
     });
   }
 
